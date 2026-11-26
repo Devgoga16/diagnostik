@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "astro",
+  "redirects": [
+    { "source": "/nosotros", "destination": "/#nosotros", "permanent": true },
+    { "source": "/servicio", "destination": "/#servicios", "permanent": true },
+    { "source": "/galeria", "destination": "/#nosotros", "permanent": true },
+    { "source": "/contacto", "destination": "/#contacto", "permanent": true },
+    { "source": "/la-depresion-es-uno-de-los-trastornos-de-salud-mental-mas-frecuentes-en-el-pais", "destination": "/informa/depresion-en-el-peru", "permanent": true },
+    { "source": "/peru-registro-1-7-millones-de-ninos-con-depresion-en-el-2023-una-peligrosa-cifra-record-no-vista-antes", "destination": "/informa/depresion-infantil-2023", "permanent": true },
+    { "source": "/por-que-la-mujer-sufre-mas-trastornos-de-salud-mental-que-el-hombre", "destination": "/informa/salud-mental-de-la-mujer", "permanent": true }
+  ]
+}

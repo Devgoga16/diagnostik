@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "diagnostika",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev", "--", "--port", "4321"],
+      "port": 4321
+    },
+    {
+      "name": "legacy-html",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "5173", "-d", "legacy-html"],
+      "port": 5173
+    }
+  ]
+}

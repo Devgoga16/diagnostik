@@ -1,0 +1,36 @@
+---
+import Icon from './Icon.astro';
+import { motives, steps } from '../data/content';
+import { waLink } from '../data/site';
+---
+<section class="section section--tint" id="motivos">
+  <div class="container motives">
+    <div class="motives__copy reveal">
+      <span class="pill">¿Cuándo buscar ayuda?</span>
+      <h2>No tienes que esperar a “estar muy mal” para pedir apoyo</h2>
+      <p>Si alguna de estas situaciones te resulta familiar, conversar con un profesional puede marcar la diferencia. Dar el primer paso ya es un gran avance.</p>
+      <a href={waLink('Hola Diagnostika, quisiera orientación sobre qué tipo de terapia necesito.')} target="_blank" rel="noopener" class="btn btn--primary">Quiero orientación <Icon name="arrow" /></a>
+    </div>
+    <ul class="chips">
+      {motives.map((m, i) => <li class="reveal" style={`--i:${i}`}>{m}</li>)}
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="proceso">
+  <div class="container">
+    <header class="section__head reveal">
+      <span class="pill">Cómo funciona</span>
+      <h2>Empezar es más sencillo de lo que crees</h2>
+    </header>
+    <ol class="steps">
+      {steps.map((s, i) => (
+        <li class="step reveal" style={`--i:${i}`}>
+          <span class="step__num">{String(i + 1).padStart(2, '0')}</span>
+          <h3>{s.title}</h3>
+          <p>{s.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

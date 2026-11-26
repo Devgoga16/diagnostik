@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8" />
+<title>Cotización · Diagnostika</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --sage: #aebb78; --sage-200: #dfe5c6; --sage-100: #eef1e2; --sage-50: #f6f8ef;
+    --sage-700: #5b6b30; --sage-800: #46531f;
+    --ink: #1d2418; --text: #3d4338; --muted: #6b7064; --line: #e4e7dc; --dark: #1f2619;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { width: 1080px; height: 1350px; font: 400 20px/1.5 "Inter", sans-serif; color: var(--text); background: #fff; overflow: hidden; }
+  h1, h2, h3 { font-family: "Plus Jakarta Sans", sans-serif; color: var(--ink); margin: 0; letter-spacing: -0.02em; }
+  p { margin: 0; }
+
+  .head { position: relative; background: var(--dark); color: #c9cdc2; padding: 44px 72px 38px; overflow: hidden; }
+  .head::before { content: ""; position: absolute; width: 640px; height: 640px; right: -220px; top: -300px; border-radius: 50%; background: radial-gradient(closest-side, rgba(174,187,120,.35), transparent); }
+  .head svg { position: absolute; right: -40px; bottom: -150px; width: 520px; color: rgba(174,187,120,.3); }
+  .row { display: flex; justify-content: space-between; align-items: center; position: relative; }
+  .brand { display: flex; align-items: center; gap: 16px; }
+  .badge { width: 68px; height: 68px; border-radius: 18px; background: #fff; display: grid; place-items: center; }
+  .badge img { width: 48px; }
+  .brand strong { display: block; font: 800 26px/1 "Plus Jakarta Sans"; letter-spacing: .08em; color: #fff; }
+  .brand small { font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: var(--sage); font-weight: 600; }
+  .num { text-align: right; font-size: 16px; line-height: 1.6; }
+  .num b { color: #fff; font-weight: 600; }
+  .head h1 { position: relative; color: #fff; font-size: 58px; font-weight: 800; letter-spacing: -0.035em; margin-top: 36px; line-height: 1.05; }
+  .head h1 em { font-style: normal; color: var(--sage); }
+  .head p { position: relative; margin-top: 14px; font-size: 21px; color: #b7bcaf; }
+
+  .body { padding: 36px 72px 0; }
+  .items { border: 1.5px solid var(--line); border-radius: 24px; overflow: hidden; }
+  .item { display: grid; grid-template-columns: 56px 1fr auto; gap: 22px; align-items: center; padding: 14px 28px; border-bottom: 1.5px solid var(--line); }
+  .item:last-child { border-bottom: 0; }
+  .ic { width: 56px; height: 56px; border-radius: 16px; background: var(--sage-100); color: var(--sage-700); display: grid; place-items: center; }
+  .ic svg { width: 28px; height: 28px; }
+  .item h3 { font-size: 23px; }
+  .item p { font-size: 16px; color: var(--muted); margin-top: 2px; line-height: 1.4; }
+  .price { text-align: right; font: 800 28px/1 "Plus Jakarta Sans"; color: var(--ink); white-space: nowrap; }
+  .price s { display: block; font: 600 20px/1 "Plus Jakarta Sans"; color: #a2a69b; text-decoration-thickness: 2.5px; text-decoration-color: #c2543c; margin-bottom: 8px; }
+  .tag { display: inline-block; font: 700 14px/1 "Inter"; letter-spacing: .04em; text-transform: uppercase; padding: 8px 12px; border-radius: 99px; background: var(--sage-700); color: #fff; }
+  .tag--soft { background: var(--sage-100); color: var(--sage-800); }
+  .offer { display: inline-block; margin-left: 10px; vertical-align: 3px; font: 700 12px/1 "Inter"; letter-spacing: .05em; text-transform: uppercase; padding: 6px 10px; border-radius: 99px; background: #fbe9e4; color: #b5452f; }
+
+  .total { margin-top: 20px; display: flex; justify-content: space-between; align-items: center; background: var(--sage-50); border: 1.5px solid var(--sage-200); border-radius: 24px; padding: 20px 32px; }
+  .total span { font: 600 18px "Inter"; color: var(--sage-800); text-transform: uppercase; letter-spacing: .08em; }
+  .total small { display: block; font-size: 16px; color: var(--muted); text-transform: none; letter-spacing: 0; font-weight: 400; margin-top: 4px; }
+  .total b { font: 800 60px/1 "Plus Jakarta Sans"; color: var(--ink); letter-spacing: -0.03em; }
+  .calc { display: grid; gap: 6px; min-width: 430px; }
+  .calc > div { display: flex; justify-content: space-between; gap: 40px; font-size: 19px; }
+  .total .calc span { text-transform: none; letter-spacing: 0; }
+  .calc .k { color: var(--text); font: 500 19px "Inter"; }
+  .calc .v { font: 700 19px "Plus Jakarta Sans"; color: var(--ink); }
+  .calc .disc .k, .calc .disc .v { color: #b5452f; }
+  .calc small { margin-top: 2px; }
+  .final { text-align: right; border-left: 1.5px solid var(--sage-200); padding-left: 32px; }
+  .final span { display: block; margin-bottom: 8px; }
+  .total b sup { font-size: 28px; vertical-align: 22px; margin-right: 4px; color: var(--sage-700); }
+
+  .terms { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 20px; }
+  .term { padding: 16px 20px !important; }
+  .term { border: 1.5px solid var(--line); border-radius: 20px; padding: 20px 22px; }
+  .term b { display: block; font: 800 26px/1.1 "Plus Jakarta Sans"; color: var(--sage-700); }
+  .term span { font-size: 16px; color: var(--muted); line-height: 1.35; display: block; margin-top: 6px; }
+
+  .gift { position: relative; overflow: hidden; margin-top: 20px; display: grid; grid-template-columns: 76px 1fr auto; gap: 22px; align-items: center; background: var(--dark); color: #c9cdc2; border-radius: 24px; padding: 22px 28px; }
+  .gift::before { content: ""; position: absolute; width: 360px; height: 360px; right: -120px; top: -200px; border-radius: 50%; background: radial-gradient(closest-side, rgba(174,187,120,.35), transparent); }
+  .gift__ic { width: 76px; height: 76px; border-radius: 20px; background: var(--sage); color: var(--dark); display: grid; place-items: center; position: relative; }
+  .gift__ic svg { width: 38px; height: 38px; }
+  .gift__eyebrow { font: 700 13px/1 "Inter"; letter-spacing: .1em; text-transform: uppercase; color: var(--sage); }
+  .gift h3 { color: #fff; font-size: 25px; margin: 6px 0 4px; }
+  .gift p { font-size: 15.5px; line-height: 1.4; color: #b7bcaf; }
+  .gift p b { color: #fff; font-weight: 600; }
+  .gift__price { position: relative; text-align: right; }
+  .gift__price s { display: block; font: 600 17px/1 "Plus Jakarta Sans"; color: #8d927f; text-decoration-color: #e0806a; text-decoration-thickness: 2px; margin-bottom: 8px; }
+  .gift__price strong { display: inline-block; font: 800 18px/1 "Plus Jakarta Sans"; background: var(--sage); color: var(--dark); padding: 10px 16px; border-radius: 99px; letter-spacing: .02em; }
+  .foot { position: absolute; left: 72px; right: 72px; bottom: 26px; display: flex; justify-content: space-between; font-size: 15px; color: var(--muted); border-top: 1.5px solid var(--line); padding-top: 14px; }
+</style>
+</head>
+<body>
+  <header class="head">
+    <svg viewBox="0 0 600 600"><path d="M20 560C110 380 200 200 310 200s170 170 270 190" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+    <div class="row">
+      <div class="brand">
+        <span class="badge"><img src="../assets/logo-mark.png" alt="" /></span>
+        <span><strong>DIAGNOSTIKA</strong><small>Centro Psicológico</small></span>
+      </div>
+      <div class="num"><b>Cotización N.° 001-2026</b><br/>Emitida: 14/10/2026</div>
+    </div>
+    <h1>Cotización<br/>nueva <em>web</em></h1>
+    <p>Renovación de diagnostika.com.pe · Landing page profesional</p>
+  </header>
+
+  <main class="body">
+    <div class="items">
+      <div class="item">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.6 7.6"/><circle cx="11" cy="11" r="2"/></svg></span>
+        <div><h3>Diseño UI/UX <i class="offer">Oferta nuevo cliente</i></h3><p>Diseño de la landing para computadora y celular, identidad visual y experiencia de usuario.</p></div>
+        <div class="price"><s>S/ 300</s><span class="tag">Bonificado</span></div>
+      </div>
+      <div class="item">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg></span>
+        <div><h3>Desarrollo de código</h3><p>Landing responsive, WhatsApp integrado, formulario de citas, blog, SEO y animaciones.</p></div>
+        <div class="price">S/ 800</div>
+      </div>
+      <div class="item">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+        <div><h3>Conexión con su dominio</h3><p>Configuración y publicación en diagnostika.com.pe.</p></div>
+        <div class="price"><span class="tag tag--soft">Incluido</span></div>
+      </div>
+      <div class="item">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+        <div><h3>Certificado SSL (https)</h3><p>Sitio seguro con candado, confianza para los pacientes y mejor posición en Google.</p></div>
+        <div class="price"><span class="tag tag--soft">Incluido</span></div>
+      </div>
+    </div>
+
+    <div class="total">
+      <div class="calc">
+        <div><span class="k">Subtotal</span><span class="v">S/ 800</span></div>
+        <div class="disc"><span class="k">Descuento especial</span><span class="v">− S/ 200</span></div>
+        <small>Ahorras S/ 500 en total (diseño + descuento)</small>
+      </div>
+      <div class="final">
+        <span>Total a pagar</span>
+        <b><sup>S/</sup>600</b>
+      </div>
+    </div>
+
+    <div class="gift">
+      <span class="gift__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></span>
+      <div>
+        <span class="gift__eyebrow">Regalo · Reservas online</span>
+        <h3>uBook gratis hasta el 31/12/2026</h3>
+        <p>Sistema de citas para su web: <b>reservas 24/7</b>, recordatorios por <b>WhatsApp</b>, adelantos con <b>Yape y Plin</b> y fichas clínicas de psicología.</p>
+      </div>
+      <div class="gift__price"><strong>GRATIS</strong></div>
+    </div>
+
+    <div class="terms">
+      <div class="term"><b>5 días hábiles</b><span>Web lista desde la aprobación del diseño</span></div>
+      <div class="term"><b>50% / 50%</b><span>50% al aprobar y 50% al publicar la web</span></div>
+      <div class="term"><b>7 días</b><span>Validez de esta cotización (hasta el 21/10/2026)</span></div>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <span>Diagnostika · Centro Psicológico · Miraflores, Lima</span>
+    <span>Propuesta de renovación web</span>
+  </footer>
+</body>
+</html>

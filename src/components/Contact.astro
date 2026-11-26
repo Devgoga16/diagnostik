@@ -1,0 +1,47 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+import { serviceOptions } from '../data/content';
+const mapQuery = encodeURIComponent(`${site.address.replace(', of. 205', '')}, ${site.district}, ${site.city}`);
+---
+<section class="contact" id="contacto">
+  <div class="container contact__grid">
+    <div class="contact__copy reveal">
+      <span class="pill pill--dark">Reserva tu cita</span>
+      <h2>Da el primer paso hacia tu bienestar</h2>
+      <p>Déjanos tus datos y te escribimos por WhatsApp para coordinar el día y la hora que mejor te acomoden.</p>
+      <ul class="contact__list">
+        <li><Icon name="phone" /><a href={`tel:${site.phoneE164}`}>{site.phone}</a></li>
+        <li><Icon name="mail" /><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        <li><Icon name="pin" /><span>{site.address} – {site.district}</span></li>
+        <li><Icon name="clock" /><span>{site.hoursLong}</span></li>
+      </ul>
+    </div>
+
+    <form class="form reveal" style="--i:1" id="bookingForm" data-wa={site.whatsapp} novalidate>
+      <h3>Solicitar una cita</h3>
+      <div class="form__row">
+        <label>Nombre<input name="nombre" type="text" autocomplete="given-name" required /></label>
+        <label>Apellido<input name="apellido" type="text" autocomplete="family-name" /></label>
+      </div>
+      <label>Servicio
+        <select name="servicio" id="serviceSelect" required>
+          <option value="">Selecciona un servicio</option>
+          {serviceOptions.map((o) => <option>{o}</option>)}
+        </select>
+      </label>
+      <div class="form__row">
+        <label>Celular<input name="celular" type="tel" inputmode="tel" autocomplete="tel" placeholder="9XX XXX XXX" required /></label>
+        <label>Correo<input name="correo" type="email" autocomplete="email" /></label>
+      </div>
+      <label><span>Mensaje <span class="opt">(opcional)</span></span><textarea name="mensaje" rows="3" placeholder="Cuéntanos brevemente en qué podemos ayudarte"></textarea></label>
+      <button type="submit" class="btn btn--wa btn--lg btn--block"><Icon name="wa" />Enviar por WhatsApp</button>
+      <p class="form__hint"><Icon name="lock" />Tus datos son confidenciales.</p>
+    </form>
+  </div>
+  <div class="container">
+    <div class="map reveal">
+      <iframe title="Ubicación de Diagnostika en Miraflores" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src={`https://maps.google.com/maps?q=${mapQuery}&z=16&output=embed`}></iframe>
+    </div>
+  </div>
+</section>

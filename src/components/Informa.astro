@@ -1,0 +1,32 @@
+---
+import { getCollection } from 'astro:content';
+import PostCard from './PostCard.astro';
+import { informaFilters } from '../data/content';
+
+const posts = (await getCollection('informa', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+// Primero los artículos, luego campañas y talleres.
+const ordered = [
+  ...posts.filter((p) => p.data.type === 'articulo'),
+  ...posts.filter((p) => p.data.type !== 'articulo'),
+];
+---
+<section class="section section--tint" id="informa">
+  <div class="container">
+    <header class="section__head section__head--row reveal">
+      <div>
+        <span class="pill">Diagnostika Informa</span>
+        <h2>Artículos, campañas y talleres</h2>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Filtrar contenido">
+        {informaFilters.map((f, i) => (
+          <button class:list={['tab', { 'is-active': i === 0 }]} role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-filter={f.id}>{f.label}</button>
+        ))}
+      </div>
+    </header>
+
+    <div class="posts" id="posts">
+      {ordered.map((post, i) => <PostCard post={post} index={i % 3} />)}
+    </div>
+  </div>
+</section>

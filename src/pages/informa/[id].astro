@@ -1,0 +1,51 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import PostCard from '../../components/PostCard.astro';
+import { typeLabel } from '../../data/content';
+import { waLink } from '../../data/site';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('informa', ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { id: post.id }, props: { post, all: posts } }));
+}
+
+const { post, all } = Astro.props;
+const { Content } = await render(post);
+const { title, excerpt, type, image, date, cta } = post.data;
+const dateLabel = date.toLocaleDateString('es-PE', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const related = all.filter((p) => p.id !== post.id).slice(0, 3);
+const ctaText = cta ?? `Hola Diagnostika, leí "${title}" y quisiera agendar una cita.`;
+---
+<BaseLayout title={`${title} | Diagnostika Informa`} description={excerpt} image={image}>
+  <article class="article">
+    <header class="article__head container">
+      <a href="/#informa" class="link link--back"><Icon name="arrow" /> Diagnostika Informa</a>
+      <span class="pill">{typeLabel[type]}</span>
+      <h1>{title}</h1>
+      <p class="lead">{excerpt}</p>
+      {type === 'articulo' && <time datetime={date.toISOString()}>{dateLabel}</time>}
+    </header>
+    <div class="article__cover container"><img src={image} alt="" width="1200" height="700" /></div>
+    <div class="article__body container prose">
+      <Content />
+      <aside class="article__cta">
+        <div>
+          <strong>¿Quieres conversar con un especialista?</strong>
+          <span>Escríbenos y te orientamos sin compromiso.</span>
+        </div>
+        <a href={waLink(ctaText)} target="_blank" rel="noopener" class="btn btn--wa"><Icon name="wa" />Escríbenos por WhatsApp</a>
+      </aside>
+    </div>
+  </article>
+
+  {related.length > 0 && (
+    <section class="section section--tint">
+      <div class="container">
+        <header class="section__head"><h2>También te puede interesar</h2></header>
+        <div class="posts">{related.map((p, i) => <PostCard post={p} index={i} />)}</div>
+      </div>
+    </section>
+  )}
+</BaseLayout>

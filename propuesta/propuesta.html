@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8" />
+<title>Propuesta de renovación web · Diagnostika</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  @page { size: A4; margin: 0; }
+  :root {
+    --sage: #aebb78; --sage-200: #dfe5c6; --sage-100: #eef1e2; --sage-50: #f6f8ef;
+    --sage-700: #5b6b30; --sage-800: #46531f;
+    --ink: #1d2418; --text: #3d4338; --muted: #6b7064; --line: #e4e7dc; --dark: #1f2619;
+    --red: #b5452f; --red-100: #f8e6e1; --wa: #25d366;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { font: 400 10.5pt/1.55 "Inter", sans-serif; color: var(--text); -webkit-print-color-adjust: exact; print-color-adjust: exact; background: #fff; }
+  h1, h2, h3 { font-family: "Plus Jakarta Sans", sans-serif; color: var(--ink); margin: 0; letter-spacing: -0.02em; line-height: 1.15; }
+  p { margin: 0; }
+  ul, ol { margin: 0; padding: 0; list-style: none; }
+  img { display: block; max-width: 100%; }
+
+  .page { width: 210mm; height: 297mm; position: relative; overflow: hidden; padding: 18mm 18mm 20mm; page-break-after: always; break-after: page; }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+  .foot { position: absolute; left: 18mm; right: 18mm; bottom: 9mm; display: flex; justify-content: space-between; font-size: 8pt; color: var(--muted); border-top: 1px solid var(--line); padding-top: 3mm; }
+  .eyebrow { display: inline-block; font: 600 8pt/1 "Inter"; letter-spacing: .08em; text-transform: uppercase; color: var(--sage-800); background: var(--sage-100); border: 1px solid var(--sage-200); padding: 2mm 3.2mm; border-radius: 99px; }
+  .eyebrow--red { color: var(--red); background: var(--red-100); border-color: #f0cfc6; }
+  .h2 { font-size: 24pt; font-weight: 800; margin: 4mm 0 3mm; }
+  .intro { color: var(--muted); font-size: 11pt; max-width: 150mm; }
+
+  /* ---------- Portada ---------- */
+  .cover { background: var(--dark); color: #c9cdc2; padding: 0; }
+  .cover__glow { position: absolute; width: 190mm; height: 190mm; right: -60mm; top: -50mm; border-radius: 50%; background: radial-gradient(closest-side, rgba(174,187,120,.35), transparent); }
+  .cover__curve { position: absolute; right: -20mm; bottom: 40mm; width: 170mm; color: rgba(174,187,120,.35); }
+  .cover__inner { position: relative; height: 100%; padding: 22mm 20mm; display: flex; flex-direction: column; }
+  .cover__brand { display: flex; align-items: center; gap: 4mm; }
+  .cover__badge { width: 16mm; height: 16mm; border-radius: 4.5mm; background: #fff; display: grid; place-items: center; }
+  .cover__badge img { width: 11mm; }
+  .cover__brand strong { display: block; font: 800 15pt/1 "Plus Jakarta Sans"; letter-spacing: .08em; color: #fff; }
+  .cover__brand small { font-size: 7.5pt; letter-spacing: .18em; text-transform: uppercase; color: var(--sage); font-weight: 600; }
+  .cover h1 { color: #fff; font-size: 40pt; font-weight: 800; margin-top: 46mm; letter-spacing: -0.035em; }
+  .cover h1 em { font-style: normal; color: var(--sage); }
+  .cover__sub { font-size: 13pt; color: #b7bcaf; margin-top: 7mm; max-width: 135mm; }
+  .cover__shot { margin-top: auto; position: relative; }
+  .cover__shot img { width: 100%; border-radius: 4mm 4mm 0 0; box-shadow: 0 20mm 40mm -10mm rgba(0,0,0,.5); }
+  .cover__meta { display: flex; gap: 10mm; margin-top: 12mm; font-size: 9pt; }
+  .cover__meta b { display: block; color: #fff; font-weight: 600; }
+  .cover__shotwrap { position: absolute; left: 20mm; right: 20mm; bottom: 0; height: 88mm; overflow: hidden; border-radius: 4mm 4mm 0 0; border: 1.2mm solid rgba(255,255,255,.08); border-bottom: 0; }
+  .cover__shotwrap img { width: 100%; }
+
+  /* ---------- Capturas ---------- */
+  .browser { border-radius: 3mm; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 6mm 14mm -6mm rgba(29,36,24,.25); background: #fff; }
+  .browser__bar { height: 6mm; background: #f1f2ed; display: flex; align-items: center; gap: 1.4mm; padding: 0 3mm; border-bottom: 1px solid var(--line); }
+  .browser__bar i { width: 2mm; height: 2mm; border-radius: 50%; background: #d4d7cc; }
+  .browser__bar span { margin-left: 3mm; font-size: 7pt; color: var(--muted); background: #fff; padding: .6mm 3mm; border-radius: 99px; }
+  .phone { border-radius: 6mm; overflow: hidden; border: 2mm solid var(--dark); box-shadow: 0 6mm 14mm -6mm rgba(29,36,24,.35); background: #fff; }
+  .cap { font-size: 8pt; color: var(--muted); margin-top: 2.5mm; text-align: center; }
+
+  /* ---------- Listas ---------- */
+  .issues { display: grid; gap: 2.2mm; }
+  .issues .issue { padding: 2.6mm 3.2mm; }
+  .issues .issue p { font-size: 8.6pt; }
+  .issue { display: grid; grid-template-columns: 7mm 1fr; gap: 3mm; align-items: start; padding: 3.2mm 3.6mm; border: 1px solid var(--line); border-radius: 3mm; background: #fff; }
+  .issue .x, .issue .ok { width: 7mm; height: 7mm; border-radius: 2mm; display: grid; place-items: center; font: 700 10pt/1 "Plus Jakarta Sans"; }
+  .issue .x { background: var(--red-100); color: var(--red); }
+  .issue .ok { background: var(--sage-100); color: var(--sage-700); }
+  .issue h3 { font-size: 10.5pt; margin-bottom: .8mm; }
+  .issue p { font-size: 9pt; color: var(--muted); line-height: 1.45; }
+
+  /* ---------- Página 2 ---------- */
+  .p2 { display: grid; grid-template-columns: 72mm 1fr; gap: 9mm; margin-top: 8mm; }
+  .p2__shots { display: grid; gap: 5mm; align-content: start; }
+  .p2__phone { width: 44mm; margin: 0 auto; }
+  .p2__note { background: var(--red-100); color: var(--red); font-size: 8.5pt; border-radius: 3mm; padding: 3mm 3.5mm; line-height: 1.45; }
+
+  /* ---------- Página 3 ---------- */
+  .p3__hero { position: relative; margin-top: 7mm; padding-right: 30mm; }
+  .p3__phones { position: absolute; right: 0; top: 14mm; display: flex; gap: 3mm; }
+  .p3__phones .phone { width: 37mm; }
+  .p3__phones .phone:first-child { margin-top: 12mm; }
+  .pros { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; margin-top: 9mm; }
+
+  /* ---------- Página 4: tabla ---------- */
+  table { width: 100%; border-collapse: separate; border-spacing: 0; margin-top: 7mm; font-size: 9pt; border: 1px solid var(--line); border-radius: 3mm; overflow: hidden; }
+  th, td { text-align: left; padding: 2.3mm 3.5mm; vertical-align: top; border-bottom: 1px solid var(--line); }
+  tr:last-child td { border-bottom: 0; }
+  th { font: 700 9pt "Plus Jakarta Sans"; color: #fff; background: var(--dark); }
+  th:nth-child(2) { background: #6e4a40; }
+  th:nth-child(3) { background: var(--sage-700); }
+  td:first-child { font-weight: 600; color: var(--ink); width: 34mm; background: #fafbf7; }
+  td:nth-child(2) { color: #7a5a52; width: 58mm; }
+  td:nth-child(3) { color: var(--ink); }
+  td .t { display: inline-block; width: 4mm; font-weight: 700; }
+  td:nth-child(2) .t { color: var(--red); }
+  td:nth-child(3) .t { color: var(--sage-700); }
+
+  /* ---------- Página 5: estructura ---------- */
+  .p5 { display: grid; grid-template-columns: 1fr 64mm; gap: 9mm; margin-top: 7mm; }
+  .struct { display: grid; gap: 1.6mm; counter-reset: n; }
+  .struct li { display: grid; grid-template-columns: 9mm 1fr; gap: 3mm; align-items: start; padding: 1.7mm 3mm; border-radius: 2.5mm; border: 1px solid var(--line); }
+  .struct li::before { counter-increment: n; content: counter(n, decimal-leading-zero); font: 800 9pt/1 "Plus Jakarta Sans"; color: var(--sage-700); background: var(--sage-100); border-radius: 1.6mm; padding: 1.6mm 0; text-align: center; }
+  .struct b { color: var(--ink); font-size: 9.5pt; display: block; }
+  .struct span { font-size: 8pt; color: var(--muted); line-height: 1.4; display: block; }
+  .struct .new { font: 600 6.5pt/1 "Inter"; text-transform: uppercase; letter-spacing: .06em; color: #fff; background: var(--sage-700); padding: .8mm 1.6mm; border-radius: 99px; margin-left: 1.5mm; vertical-align: 1px; }
+  .longshot { height: 200mm; overflow: hidden; border-radius: 3mm; border: 1px solid var(--line); position: relative; box-shadow: 0 6mm 14mm -6mm rgba(29,36,24,.25); }
+  .longshot::after { content: ""; position: absolute; inset: auto 0 0 0; height: 30mm; background: linear-gradient(transparent, #fff); }
+
+  /* ---------- Página 6: próximos pasos ---------- */
+  .notice { margin-top: 7mm; background: var(--sage-50); border: 1px solid var(--sage-200); border-left: 1.6mm solid var(--sage-700); border-radius: 3mm; padding: 5mm 6mm; }
+  .notice h3 { font-size: 13pt; margin-bottom: 1.5mm; }
+  .notice p { font-size: 10pt; }
+  .big { display: flex; align-items: center; gap: 6mm; margin-top: 7mm; background: var(--dark); color: #c9cdc2; border-radius: 4mm; padding: 6mm 7mm; }
+  .big__num { font: 800 46pt/1 "Plus Jakarta Sans"; color: var(--sage); letter-spacing: -0.04em; }
+  .big h3 { color: #fff; font-size: 15pt; }
+  .big p { font-size: 9.5pt; margin-top: 1mm; }
+  .timeline { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2.5mm; margin-top: 6mm; }
+  .day { border: 1px solid var(--line); border-radius: 3mm; padding: 3.5mm; background: #fff; }
+  .day b { font: 800 8pt/1 "Plus Jakarta Sans"; color: var(--sage-700); background: var(--sage-100); padding: 1.4mm 2.2mm; border-radius: 99px; display: inline-block; }
+  .day h3 { font-size: 9.5pt; margin: 2.5mm 0 1mm; }
+  .day p { font-size: 8pt; color: var(--muted); line-height: 1.4; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; margin-top: 7mm; }
+  .box { border: 1px solid var(--line); border-radius: 3mm; padding: 4.5mm 5mm; }
+  .box h3 { font-size: 11pt; margin-bottom: 2.5mm; }
+  .box li { font-size: 9pt; padding-left: 5mm; position: relative; margin-top: 1.6mm; line-height: 1.45; }
+  .box li::before { content: ""; position: absolute; left: 0; top: 1.8mm; width: 1.6mm; height: 1.6mm; border-radius: 50%; background: var(--sage); }
+  .closing { margin-top: 7mm; text-align: center; }
+  .closing p { font-size: 10pt; color: var(--muted); }
+  .closing h3 { font-size: 14pt; margin-top: 1.5mm; }
+</style>
+</head>
+<body>
+
+<!-- ============ 1. PORTADA ============ -->
+<section class="page cover">
+  <div class="cover__glow"></div>
+  <svg class="cover__curve" viewBox="0 0 600 600"><path d="M20 560C110 380 200 200 310 200s170 170 270 190" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>
+  <div class="cover__inner">
+    <div class="cover__brand">
+      <span class="cover__badge"><img src="../assets/logo-mark.png" alt="" /></span>
+      <span><strong>DIAGNOSTIKA</strong><small>Centro Psicológico</small></span>
+    </div>
+    <h1>Propuesta de<br/>renovación <em>web</em></h1>
+    <p class="cover__sub">Comparativa entre la web actual y el nuevo diseño propuesto: más moderno, cercano y enfocado en conseguir más consultas y citas.</p>
+    <div class="cover__meta">
+      <div><b>Cliente</b>Diagnostika · Miraflores, Lima</div>
+      <div><b>Documento</b>Propuesta de diseño</div>
+      <div><b>Fecha</b>Octubre 2026</div>
+    </div>
+  </div>
+  <div class="cover__shotwrap"><img src="capturas/nueva-desktop.jpg" alt="" /></div>
+</section>
+
+<!-- ============ 2. WEB ACTUAL ============ -->
+<section class="page">
+  <span class="eyebrow eyebrow--red">01 · Diagnóstico</span>
+  <h2 class="h2">¿Cómo está hoy la web de Diagnostika?</h2>
+  <p class="intro">Revisamos a fondo diagnostika.com.pe. Tiene una buena base de contenido (servicios, misión, valores y artículos), pero hay problemas que hacen que se pierdan pacientes antes de que escriban.</p>
+
+  <div class="p2">
+    <div class="p2__shots">
+      <div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>diagnostika.com.pe</span></div><img src="capturas/antigua-desktop.jpg" alt="" /></div>
+      <p class="cap" style="margin-top:-2mm">Escritorio: al ingresar, el banner principal aparece en blanco.</p>
+      <div class="p2__phone phone"><img src="capturas/antigua-movil.jpg" alt="" /></div>
+      <p class="cap" style="margin-top:-2mm">Celular: logo y un espacio vacío, sin mensaje ni botón de cita.</p>
+      <div class="p2__note"><b>Primera impresión:</b> en los primeros segundos el visitante no ve qué servicios ofrece el centro ni cómo agendar.</div>
+    </div>
+
+    <ul class="issues">
+      <li class="issue"><span class="x">✕</span><div><h3>El banner principal no carga</h3><p>La parte más importante de la página se muestra vacía. Es lo primero que ve el paciente.</p></div></li>
+      <li class="issue"><span class="x">✕</span><div><h3>Sección de redes sociales con error</h3><p>El feed de Instagram muestra «Error 400: Bad Request», lo que transmite descuido.</p></div></li>
+      <li class="issue"><span class="x">✕</span><div><h3>Sin llamado a la acción claro</h3><p>No hay un botón visible de «Reservar cita». El WhatsApp existe, pero solo como un ícono pequeño.</p></div></li>
+      <li class="issue"><span class="x">✕</span><div><h3>No presenta al equipo profesional</h3><p>En salud mental, conocer quién te atenderá es clave para decidirse. Hoy no aparece ningún psicólogo.</p></div></li>
+      <li class="issue"><span class="x">✕</span><div><h3>Información dispersa y poco profunda</h3><p>Cinco páginas con poco texto cada una. Los servicios no explican para quién son ni qué casos atienden.</p></div></li>
+      <li class="issue"><span class="x">✕</span><div><h3>Datos inconsistentes</h3><p>El correo aparece como .com y como .com.pe; la galería habla de «la salud de la mujer», un texto que no corresponde al centro.</p></div></li>
+      <li class="issue"><span class="x">✕</span><div><h3>No resuelve dudas frecuentes</h3><p>No explica cómo empezar, cuánto dura una sesión ni si es confidencial. Esas dudas frenan la consulta.</p></div></li>
+      <li class="issue"><span class="x">✕</span><div><h3>Diseño desactualizado y SEO básico</h3><p>Estilo de plantilla genérica y título de página «Diagnostika» sin servicio ni ubicación, lo que limita aparecer en Google.</p></div></li>
+    </ul>
+  </div>
+  <div class="foot"><span>Diagnostika · Propuesta de renovación web</span><span>2</span></div>
+</section>
+
+<!-- ============ 3. NUEVA PROPUESTA ============ -->
+<section class="page">
+  <span class="eyebrow">02 · Nueva propuesta</span>
+  <h2 class="h2">Una web que inspira confianza y lleva a la cita</h2>
+  <p class="intro">Mantenemos la identidad, los colores del logo y los servicios reales de Diagnostika, con un diseño moderno, cálido y pensado primero para el celular.</p>
+
+  <div class="p3__hero">
+    <div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>diagnostika.com.pe</span></div><img src="capturas/nueva-desktop.jpg" alt="" /></div>
+    <div class="p3__phones">
+      <div class="phone"><img src="capturas/nueva-movil-hero.jpg" alt="" /></div>
+      <div class="phone"><img src="capturas/nueva-movil-servicios.jpg" alt="" /></div>
+    </div>
+  </div>
+
+  <ul class="pros">
+    <li class="issue"><span class="ok">✓</span><div><h3>Mensaje claro en 5 segundos</h3><p>Qué hacemos, para quién y cómo agendar, apenas carga la página.</p></div></li>
+    <li class="issue"><span class="ok">✓</span><div><h3>WhatsApp siempre a la mano</h3><p>Botón flotante, barra fija en celular y un formulario que envía la solicitud directo al WhatsApp del centro.</p></div></li>
+    <li class="issue"><span class="ok">✓</span><div><h3>Servicios que conectan</h3><p>Cada terapia explica qué casos atiende y tiene su propio botón de cita.</p></div></li>
+    <li class="issue"><span class="ok">✓</span><div><h3>Genera confianza</h3><p>Equipo profesional, valores, confidencialidad y preguntas frecuentes.</p></div></li>
+    <li class="issue"><span class="ok">✓</span><div><h3>«¿Cuándo buscar ayuda?»</h3><p>El visitante se reconoce en situaciones comunes y se anima a dar el primer paso.</p></div></li>
+    <li class="issue"><span class="ok">✓</span><div><h3>Diagnostika Informa</h3><p>Artículos, campañas, promociones, talleres y eventos con filtros.</p></div></li>
+    <li class="issue"><span class="ok">✓</span><div><h3>Identidad visual coherente</h3><p>Paleta verde salvia y gris del logo, tipografía moderna y fotos cálidas.</p></div></li>
+    <li class="issue"><span class="ok">✓</span><div><h3>Rápida, accesible y lista para Google</h3><p>Liviana, con SEO local (Miraflores, Lima) y animaciones sutiles.</p></div></li>
+  </ul>
+  <div class="foot"><span>Diagnostika · Propuesta de renovación web</span><span>3</span></div>
+</section>
+
+<!-- ============ 4. COMPARATIVA ============ -->
+<section class="page">
+  <span class="eyebrow">03 · Comparativa</span>
+  <h2 class="h2">Web actual vs. nueva propuesta</h2>
+  <p class="intro">Punto por punto, lo que cambia para el paciente que busca ayuda y para Diagnostika.</p>
+
+  <table>
+    <thead><tr><th>Aspecto</th><th>Web actual</th><th>Nueva propuesta</th></tr></thead>
+    <tbody>
+      <tr><td>Primera impresión</td><td><span class="t">✕</span>Banner en blanco, sin mensaje.</td><td><span class="t">✓</span>Titular cercano, foto real de terapia y dos botones: «Reservar mi cita» y «WhatsApp».</td></tr>
+      <tr><td>Contacto y citas</td><td><span class="t">✕</span>Formulario en otra página e ícono pequeño de WhatsApp.</td><td><span class="t">✓</span>WhatsApp flotante, barra fija en celular, formulario que llega por WhatsApp con el servicio ya elegido.</td></tr>
+      <tr><td>Servicios</td><td><span class="t">✕</span>Tres títulos con una frase cada uno.</td><td><span class="t">✓</span>Tarjetas con foto, casos que se atienden y botón de cita, más Consultas clínicas y Empresas.</td></tr>
+      <tr><td>Equipo profesional</td><td><span class="t">✕</span>No aparece.</td><td><span class="t">✓</span>Fichas con foto, especialidad y número de colegiatura (C.Ps.P.).</td></tr>
+      <tr><td>Confianza</td><td><span class="t">✕</span>Valores listados sin contexto.</td><td><span class="t">✓</span>Franja de confianza, misión y visión, valores, sección de proceso en 3 pasos y preguntas frecuentes.</td></tr>
+      <tr><td>Navegación</td><td><span class="t">✕</span>5 páginas con poco contenido.</td><td><span class="t">✓</span>Una landing ordenada con menú fijo y acceso directo a cada sección.</td></tr>
+      <tr><td>Contenido / blog</td><td><span class="t">✕</span>3 artículos y un feed de Instagram con error.</td><td><span class="t">✓</span>«Diagnostika Informa»: artículos, campañas, talleres y eventos con filtros.</td></tr>
+      <tr><td>Experiencia en celular</td><td><span class="t">✕</span>Adaptación básica, sin acceso rápido a llamar.</td><td><span class="t">✓</span>Diseñada primero para celular: botones grandes, menú cómodo y barra «Llamar / WhatsApp».</td></tr>
+      <tr><td>Identidad visual</td><td><span class="t">✕</span>Plantilla genérica, poco uso de la marca.</td><td><span class="t">✓</span>Sistema visual basado en el logo: verde salvia, gris pizarra y formas orgánicas.</td></tr>
+      <tr><td>Información</td><td><span class="t">✕</span>Correo inconsistente y textos de plantilla.</td><td><span class="t">✓</span>Datos unificados, textos revisados en español peruano, cercanos y profesionales.</td></tr>
+      <tr><td>Posicionamiento (SEO)</td><td><span class="t">✕</span>Título «Diagnostika» sin palabras clave.</td><td><span class="t">✓</span>Título y descripción con servicio y ubicación, estructura semántica y carga rápida.</td></tr>
+      <tr><td>Crecimiento</td><td><span class="t">✕</span>Sin base para nuevas funciones.</td><td><span class="t">✓</span>Preparada para reservas en línea, asistente de WhatsApp y gestor de contenidos.</td></tr>
+    </tbody>
+  </table>
+  <div class="foot"><span>Diagnostika · Propuesta de renovación web</span><span>4</span></div>
+</section>
+
+<!-- ============ 5. ESTRUCTURA ============ -->
+<section class="page">
+  <span class="eyebrow">04 · Estructura</span>
+  <h2 class="h2">Recorrido de la nueva landing</h2>
+  <p class="intro">Cada sección cumple un objetivo: informar, generar confianza y llevar al paciente a escribir.</p>
+
+  <div class="p5">
+    <ol class="struct">
+      <li><div><b>Encabezado fijo</b><span>Logo, menú, teléfono y botón «Reservar cita» siempre visibles.</span></div></li>
+      <li><div><b>Portada (hero)</b><span>Mensaje principal, botones de cita y WhatsApp, horario y atención confidencial.</span></div></li>
+      <li><div><b>Franja de confianza <i class="new">Nuevo</i></b><span>Confidencial, basado en evidencia, Miraflores, horario extendido.</span></div></li>
+      <li><div><b>Servicios</b><span>Pareja, adultos, niños y adolescentes; consultas clínicas y empresas.</span></div></li>
+      <li><div><b>¿Cuándo buscar ayuda? <i class="new">Nuevo</i></b><span>Motivos de consulta frecuentes para que el visitante se identifique.</span></div></li>
+      <li><div><b>Cómo funciona <i class="new">Nuevo</i></b><span>3 pasos simples: escríbenos, primera sesión y plan de terapia.</span></div></li>
+      <li><div><b>Nosotros</b><span>Misión, visión, valores y fotos del consultorio (reemplaza la Galería).</span></div></li>
+      <li><div><b>Equipo <i class="new">Nuevo</i></b><span>Psicólogos con foto, especialidad y colegiatura.</span></div></li>
+      <li><div><b>Diagnostika Informa</b><span>Artículos, campañas, promociones, talleres y eventos.</span></div></li>
+      <li><div><b>Preguntas frecuentes <i class="new">Nuevo</i></b><span>Duración, confidencialidad, niños, modalidad y ubicación.</span></div></li>
+      <li><div><b>Reserva y contacto</b><span>Formulario a WhatsApp, datos de contacto y mapa.</span></div></li>
+      <li><div><b>Pie de página</b><span>Servicios, enlaces, redes sociales y datos del centro.</span></div></li>
+    </ol>
+    <div>
+      <div class="longshot"><img src="capturas/nueva-desktop-full-sm.jpg" alt="" /></div>
+      <p class="cap">Vista general de la página (escritorio).</p>
+    </div>
+  </div>
+  <div class="foot"><span>Diagnostika · Propuesta de renovación web</span><span>5</span></div>
+</section>
+
+<!-- ============ 6. PRÓXIMOS PASOS ============ -->
+<section class="page">
+  <span class="eyebrow">05 · Próximos pasos</span>
+  <h2 class="h2">De la propuesta a la web publicada</h2>
+
+  <div class="notice">
+    <h3>Este documento presenta el diseño propuesto</h3>
+    <p>Lo que se muestra es la propuesta visual y de estructura de la nueva web. Las fotos de stock, los nombres del equipo y algunos textos son referenciales y se reemplazarán por la información real de Diagnostika. Todo puede ajustarse a sus comentarios antes del desarrollo final.</p>
+  </div>
+
+  <div class="big">
+    <div class="big__num">5</div>
+    <div>
+      <h3>días hábiles para tener la web lista</h3>
+      <p>Una vez aprobado el diseño y recibida la información del centro, la nueva web estará terminada, probada y publicada en 5 días hábiles.</p>
+    </div>
+  </div>
+
+  <div class="timeline">
+    <div class="day"><b>Día 1</b><h3>Contenido</h3><p>Recepción de fotos, datos del equipo y ajustes al diseño.</p></div>
+    <div class="day"><b>Día 2</b><h3>Desarrollo</h3><p>Maquetación final de todas las secciones.</p></div>
+    <div class="day"><b>Día 3</b><h3>Integraciones</h3><p>WhatsApp, formulario, mapa, redes y blog.</p></div>
+    <div class="day"><b>Día 4</b><h3>Pruebas</h3><p>Celulares, tablets y computadoras; velocidad y SEO.</p></div>
+    <div class="day"><b>Día 5</b><h3>Publicación</h3><p>Puesta en línea en diagnostika.com.pe y revisión final.</p></div>
+  </div>
+
+  <div class="two">
+    <div class="box">
+      <h3>Lo que necesitamos de Diagnostika</h3>
+      <ul>
+        <li>Aprobación del diseño (o comentarios de ajuste).</li>
+        <li>Fotos y datos del equipo: nombre, especialidad y C.Ps.P.</li>
+        <li>Fotos reales del consultorio (opcional, recomendado).</li>
+        <li>Confirmar el correo oficial (.com o .com.pe).</li>
+        <li>Testimonios autorizados de pacientes (opcional).</li>
+        <li>Campañas, talleres o eventos vigentes para publicar.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Siguientes fases (opcionales)</h3>
+      <ul>
+        <li><b>Reservas en línea:</b> calendario para que el paciente elija día y hora.</li>
+        <li><b>Asistente de WhatsApp:</b> respuestas automáticas y agendamiento 24/7.</li>
+        <li><b>Gestor de contenidos:</b> el equipo publica artículos y eventos sin ayuda técnica.</li>
+        <li><b>Páginas por servicio:</b> para mejorar el posicionamiento en Google.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="closing">
+    <p>Quedamos atentos a sus comentarios.</p>
+    <h3>Demos juntos el siguiente paso para Diagnostika.</h3>
+  </div>
+  <div class="foot"><span>Diagnostika · Propuesta de renovación web</span><span>6</span></div>
+</section>
+
+</body>
+</html>

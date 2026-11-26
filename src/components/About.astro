@@ -1,0 +1,42 @@
+---
+import { values, team, teamIsPlaceholder } from '../data/content';
+---
+<section class="section section--tint" id="nosotros">
+  <div class="container about">
+    <div class="about__media reveal">
+      <img class="about__img about__img--main" src="https://images.unsplash.com/photo-1631248055158-edec7a3c072b?w=800&q=70&auto=format&fit=crop" alt="Consultorio luminoso y moderno" loading="lazy" />
+      <img class="about__img about__img--small" src="https://images.unsplash.com/photo-1527689368864-3a821dbccc34?w=500&q=70&auto=format&fit=crop" alt="Sala de reuniones con luz natural" loading="lazy" />
+    </div>
+    <div class="about__copy">
+      <span class="pill reveal">Sobre Diagnostika</span>
+      <h2 class="reveal" style="--i:1">Acompañamos tu camino hacia el bienestar emocional</h2>
+      <p class="reveal" style="--i:2">Somos un centro psicológico con un equipo diverso y altamente calificado. Brindamos apoyo integral y personalizado en un ambiente de confianza y respeto, donde cada persona puede sentirse comprendida.</p>
+      <div class="mv reveal" style="--i:3">
+        <div><h3>Misión</h3><p>Brindar apoyo psicológico integral, empático y basado en evidencia, para que cada persona supere sus desafíos y alcance una vida plena y equilibrada.</p></div>
+        <div><h3>Visión</h3><p>Ser un referente en psicología por nuestra excelencia, innovación y empatía, y contribuir a una sociedad emocionalmente más saludable.</p></div>
+      </div>
+      <ul class="values reveal" style="--i:4" aria-label="Nuestros valores">
+        {values.map((v) => <li>{v}</li>)}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="equipo">
+  <div class="container">
+    <header class="section__head reveal">
+      <span class="pill">Nuestro equipo</span>
+      <h2>Profesionales que generan confianza</h2>
+      <p>Psicólogos colegiados que destacan por su experiencia, empatía y compromiso con el bienestar de cada paciente.</p>
+    </header>
+    <div class="team">
+      {team.map((m, i) => (
+        <article class="member reveal" style={`--i:${i}`}>
+          <img src={m.photo} alt={teamIsPlaceholder ? '' : `Foto de ${m.name}`} loading="lazy" />
+          <div class="member__body"><h3>{m.name}</h3><p>{m.role}</p><small>C.Ps.P. {m.cpsp}</small></div>
+        </article>
+      ))}
+    </div>
+    {teamIsPlaceholder && <p class="note reveal">* Fotos y datos referenciales. Se reemplazarán por el equipo real de Diagnostika.</p>}
+  </div>
+</section>

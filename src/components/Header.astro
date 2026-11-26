@@ -1,0 +1,40 @@
+---
+import Icon from './Icon.astro';
+import { site, nav } from '../data/site';
+---
+<div class="topbar">
+  <div class="container topbar__inner">
+    <div class="topbar__info">
+      <span><Icon name="pin" />{site.address} · {site.district}</span>
+      <span class="hide-sm"><Icon name="clock" />{site.hoursShort}</span>
+    </div>
+    <div class="topbar__social">
+      <a href={site.social.facebook} target="_blank" rel="noopener" aria-label="Facebook"><Icon name="fb" /></a>
+      <a href={site.social.instagram} target="_blank" rel="noopener" aria-label="Instagram"><Icon name="ig" /></a>
+      <a href={site.social.tiktok} target="_blank" rel="noopener" aria-label="TikTok"><Icon name="tt" /></a>
+    </div>
+  </div>
+</div>
+
+<header class="header" id="header">
+  <div class="container header__inner">
+    <a href="/" class="brand" aria-label="Diagnostika, ir al inicio">
+      <img src="/assets/logo-mark.png" alt="" width="44" height="46" />
+      <span class="brand__text">
+        <strong>DIAGNOSTIKA</strong>
+        <small>{site.tagline}</small>
+      </span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Principal">
+      {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+      <a href="/#contacto" class="btn btn--primary nav__cta">Reservar cita</a>
+    </nav>
+    <div class="header__actions">
+      <a href={`tel:${site.phoneE164}`} class="btn btn--ghost hide-md"><Icon name="phone" />{site.phone}</a>
+      <a href="/#contacto" class="btn btn--primary hide-md">Reservar cita</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
+        <Icon name="menu" size="lg" />
+      </button>
+    </div>
+  </div>
+</header>

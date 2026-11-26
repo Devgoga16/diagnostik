@@ -1,0 +1,46 @@
+---
+import Icon from './Icon.astro';
+import { services } from '../data/content';
+---
+<section class="section" id="servicios">
+  <div class="container">
+    <header class="section__head reveal">
+      <span class="pill">Nuestros servicios</span>
+      <h2>Terapia pensada para cada etapa de la vida</h2>
+      <p>Elige el acompañamiento que necesitas. Si no estás seguro, escríbenos y te orientamos sin compromiso.</p>
+    </header>
+
+    <div class="services">
+      {services.map((s, i) => (
+        <article class:list={['service', 'reveal', { 'service--featured': s.featured }]} style={`--i:${i}`}>
+          <div class="service__img"><img src={s.image} alt={s.alt} loading="lazy" /></div>
+          <div class="service__body">
+            <span class="service__icon"><Icon name={s.icon} /></span>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+            <ul class="service__list">{s.points.map((p) => <li>{p}</li>)}</ul>
+            <a href="#contacto" class="link" data-service={s.option}>{s.cta} <Icon name="arrow" /></a>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="services-extra">
+      <div class="extra reveal">
+        <span class="service__icon"><Icon name="brain" /></span>
+        <div>
+          <h3>Consultas clínicas psicológicas</h3>
+          <p>Evaluación y orientación profesional para entender lo que estás viviendo y definir el mejor camino.</p>
+        </div>
+      </div>
+      <div class="extra reveal" style="--i:1">
+        <span class="service__icon"><Icon name="building" /></span>
+        <div>
+          <h3>Empresas e instituciones</h3>
+          <p>Consultoría y capacitaciones en salud mental, clima laboral y prevención del estrés para tus equipos.</p>
+        </div>
+        <a href="#contacto" class="btn btn--ghost" data-service="Consultoría para empresas">Solicitar propuesta</a>
+      </div>
+    </div>
+  </div>
+</section>

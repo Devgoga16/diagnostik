@@ -1,0 +1,15 @@
+---
+import Icon from './Icon.astro';
+import { site, waLink } from '../data/site';
+---
+<!-- WhatsApp flotante (escritorio) -->
+<a class="wa-float" href={waLink()} target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+  <Icon name="wa" />
+  <span class="wa-float__label">¿Hablamos?</span>
+</a>
+
+<!-- Barra inferior (celular) -->
+<div class="mobile-bar" aria-label="Contacto rápido">
+  <a href={`tel:${site.phoneE164}`} class="btn btn--ghost"><Icon name="phone" />Llamar</a>
+  <a href={waLink()} target="_blank" rel="noopener" class="btn btn--wa"><Icon name="wa" />WhatsApp</a>
+</div>

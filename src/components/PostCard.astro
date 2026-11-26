@@ -1,0 +1,26 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
+import { typeLabel } from '../data/content';
+
+interface Props { post: CollectionEntry<'informa'>; index?: number }
+const { post, index = 0 } = Astro.props;
+const { title, excerpt, type, image } = post.data;
+// Talleres y eventos comparten filtro.
+const group = type === 'evento' ? 'taller' : type;
+const tagClass = type === 'articulo' ? '' : type === 'campana' ? 'tag--accent' : 'tag--dark';
+const linkText = type === 'articulo' ? 'Leer artículo' : type === 'campana' ? 'Más información' : 'Ver detalles';
+---
+<article class="post reveal" style={`--i:${index}`} data-type={group}>
+  <a href={`/informa/${post.id}/`}>
+    <div class="post__img">
+      <img src={image.replace('w=1200', 'w=600')} alt="" loading="lazy" />
+      <span class:list={['tag', tagClass]}>{typeLabel[type]}</span>
+    </div>
+    <div class="post__body">
+      <h3>{title}</h3>
+      <p>{excerpt}</p>
+      <span class="link">{linkText} <Icon name="arrow" /></span>
+    </div>
+  </a>
+</article>

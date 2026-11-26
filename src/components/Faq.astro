@@ -1,0 +1,31 @@
+---
+import Icon from './Icon.astro';
+import { faq } from '../data/content';
+import { waLink } from '../data/site';
+
+// Datos estructurados de preguntas frecuentes para Google.
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+};
+---
+<section class="section" id="faq">
+  <div class="container faq">
+    <header class="faq__head reveal">
+      <span class="pill">Preguntas frecuentes</span>
+      <h2>Resolvemos tus dudas</h2>
+      <p>¿No encuentras lo que buscas? Escríbenos y con gusto te ayudamos.</p>
+      <a href={waLink('Hola Diagnostika, tengo una consulta.')} target="_blank" rel="noopener" class="btn btn--ghost"><Icon name="wa" />Hacer otra pregunta</a>
+    </header>
+    <div class="faq__list">
+      {faq.map(({ q, a }, i) => (
+        <details class="qa reveal" style={`--i:${i}`}>
+          <summary>{q}<Icon name="plus" /></summary>
+          <div class="qa__a"><p>{a}</p></div>
+        </details>
+      ))}
+    </div>
+  </div>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+</section>

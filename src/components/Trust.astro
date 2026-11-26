@@ -1,0 +1,14 @@
+---
+import Icon from './Icon.astro';
+import { trust } from '../data/content';
+---
+<section class="trust" aria-label="Por qué elegir Diagnostika">
+  <div class="container trust__grid">
+    {trust.map((t, i) => (
+      <div class="trust__item reveal" style={`--i:${i}`}>
+        <Icon name={t.icon} size="lg" />
+        <div><strong>{t.title}</strong><span>{t.text}</span></div>
+      </div>
+    ))}
+  </div>
+</section>

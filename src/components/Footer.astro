@@ -1,0 +1,52 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <a href="/" class="brand brand--light">
+        <span class="brand__badge"><img src="/assets/logo-mark.png" alt="" width="36" height="38" /></span>
+        <span class="brand__text"><strong>DIAGNOSTIKA</strong><small>{site.tagline}</small></span>
+      </a>
+      <p>Queremos que la salud mental llegue a toda la población.</p>
+      <div class="footer__social">
+        <a href={site.social.facebook} target="_blank" rel="noopener" aria-label="Facebook"><Icon name="fb" /></a>
+        <a href={site.social.instagram} target="_blank" rel="noopener" aria-label="Instagram"><Icon name="ig" /></a>
+        <a href={site.social.tiktok} target="_blank" rel="noopener" aria-label="TikTok"><Icon name="tt" /></a>
+      </div>
+    </div>
+    <div>
+      <h4>Servicios</h4>
+      <ul>
+        <li><a href="/#servicios">Terapia de pareja</a></li>
+        <li><a href="/#servicios">Terapia para adultos</a></li>
+        <li><a href="/#servicios">Niños y adolescentes</a></li>
+        <li><a href="/#servicios">Empresas e instituciones</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Diagnostika</h4>
+      <ul>
+        <li><a href="/#nosotros">Nosotros</a></li>
+        <li><a href="/#equipo">Equipo</a></li>
+        <li><a href="/#informa">Diagnostika Informa</a></li>
+        <li><a href="/#faq">Preguntas frecuentes</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contacto</h4>
+      <ul>
+        <li><a href={`tel:${site.phoneE164}`}>{site.phone}</a></li>
+        <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        <li>{site.address}, {site.district}</li>
+        <li>{site.hoursShort}</li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer__bottom">
+    <span>© {year} {site.name} · {site.tagline}. Todos los derechos reservados.</span>
+    <span>Hecho con cuidado en Lima, Perú.</span>
+  </div>
+</footer>
